@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Словарный штурм — 245 слов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #1a1a2e;
+        }
+        .app {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 20px 30px;
+            color: white;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        header .subtitle {
+            font-size: 14px;
+            opacity: 0.85;
+            margin-bottom: 15px;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tabs button {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .tabs button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        .tabs button.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+        }
+        .word-card {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+        }
+        .word-card:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        .word-card.learned {
+            border-color: #4CAF50;
+            background: #f0fff4;
+        }
+        .word-card strong {
+            font-size: 15px;
+        }
+        .badge {
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .flashcard-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            padding: 20px 0;
+        }
+        .flashcard {
+            width: 100%;
+            max-width: 420px;
+            min-height: 200px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            border: 2px solid #e8ecf1;
+            transition: all 0.3s;
+        }
+        .flashcard:hover {
+            border-color: #667eea;
+        }
+        .flashcard-word {
+            font-size: 34px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+        .flashcard-buttons {
+            display: flex;
+            gap: 16px;
+        }
+        .flashcard-buttons button {
+            padding: 12px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .flashcard-buttons button:hover {
+            transform: scale(1.05);
+        }
+        .btn-red {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        .btn-red:hover {
+            background: #fecaca;
+        }
+        .btn-green {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        .btn-green:hover {
+            background: #bbf7d0;
+        }
+        .test-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        .test-container h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #1a1a2e;
+        }
+        .test-word {
+            font-size: 38px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin: 20px 0;
+            letter-spacing: 4px;
+        }
+        .test-options {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .test-option {
+            padding: 12px;
+            border: 2px solid #e8ecf1;
+            border-radius: 10px;
+            background: white;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .test-option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        .test-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .test-result {
+            margin-top: 16px;
+            font-size: 24px;
+            font-weight: 700;
+            animation: fadeIn 0.3s ease;
+        }
+        .test-result.correct {
+            color: #16a34a;
+        }
+        .test-result.wrong {
+            color: #dc2626;
+        }
+        .progress {
+            margin-top: 16px;
+            color: #888;
+            font-size: 14px;
+        }
+        .stats-container {
+            padding: 10px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            text-align: center;
+        }
+        .stat-card h3 {
+            font-size: 14px;
+            color: #888;
+            font-weight: 500;
+        }
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+        .stat-card.green .stat-number {
+            color: #16a34a;
+        }
+        .stat-card.red .stat-number {
+            color: #dc2626;
+        }
+        .stat-card.blue .stat-number {
+            color: #667eea;
+        }
+        .stat-card.orange .stat-number {
+            color: #f59e0b;
+        }
+        .mistakes {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+        .mistakes h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #1a1a2e;
+        }
+        .mistakes-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .mistake-tag {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .total-words {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            margin-top: 16px;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 22px;
+            }
+            .tabs button {
+                font-size: 13px;
+                padding: 8px 14px;
+            }
+            .flashcard-word {
+                font-size: 26px;
+            }
+            .test-word {
+                font-size: 30px;
+            }
+            .library-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- Подключаем React и ReactDOM до основного скрипта -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <script>
+        // ===== ВСЕ 245 СЛОВ =====
+        const WORDS = [
+            'абажур',
+            'аббревиатура',
+            'абонемент',
+            'оборот',
+            'абсолютно',
+            'абсолютный',
+            'абстрактный',
+            'авангардизм',
+            'авторизация',
+            'авторитет',
+            'актуальность',
+            'аллигатор',
+            'альпинист',
+            'анафора',
+            'антоничный',
+            'аплодировать',
+            'аплодисменты',
+            'аристократия',
+            'аромат',
+            'арсенал',
+            'артикуляция',
+            'артиллерия',
+            'архитектура',
+            'атака',
+            'атмосфера',
+            'багровый',
+            'бадминтон',
+            'байдарка',
+            'балалайка',
+            'балкон',
+            'балл',
+            'баллада',
+            'барон',
+            'баррикада',
+            'бархат',
+            'батальон',
+            'батарея',
+            'бессчётный',
+            'бесчувственный',
+            'бетон',
+            'бечевка',
+            'бильярд',
+            'бинокль',
+            'бичевать',
+            'благодарность',
+            'благородный',
+            'блаженство',
+            'блокировка',
+            'бордовый',
+            'бордюр',
+            'бриллиант',
+            'брошюра',
+            'вагон',
+            'варежки',
+            'велосипед',
+            'веранда',
+            'верблюд',
+            'вереница',
+            'вермишель',
+            'вернисаж',
+            'вестибюль',
+            'ветеран',
+            'ветеринар',
+            'ветчина',
+            'викторина',
+            'выразительность',
+            'виноград',
+            'виноградник',
+            'возражение',
+            'вокзал',
+            'воскресенье',
+            'восхищаться',
+            'восхищение',
+            'восхищать',
+            'габарит',
+            'галантерея',
+            'галерея',
+            'галоши',
+            'гараж',
+            'гардероб',
+            'дебил',
+            'дезорганизация',
+            'декада',
+            'декломировать',
+            'демократия',
+            'демонстрация',
+            'десант',
+            'дипломат',
+            'директор',
+            'дирижер',
+            'дисквалификация',
+            'дискуссия',
+            'доска',
+            'доставка',
+            'дрессировка',
+            'дуршлаг',
+            'жаворонок',
+            'жёлоб',
+            'жокей',
+            'жонглер',
+            'забавление',
+            'знаменитый',
+            'идеал',
+            'идиллия',
+            'инциденс',
+            'извиниться',
+            'изображение',
+            'иллюминация',
+            'имитация',
+            'испещренный',
+            'лабиринт',
+            'лимонад',
+            'лаборатория',
+            'лазарет',
+            'лаконичный',
+            'лауреат',
+            'лачуг',
+            'лачужка',
+            'лелеять',
+            'лиловый',
+            'линолеум',
+            'лоскут',
+            'начинающий',
+            'негодовать',
+            'недосягаемый',
+            'ненавидеть',
+            'неологизм',
+            'неприятель',
+            'нивелировать',
+            'никак',
+            'ничуть',
+            'новелла',
+            'ностальгия',
+            'оазис',
+            'обаяние',
+            'обелиск',
+            'обиход',
+            'облако',
+            'обогащать',
+            'обогащение',
+            'обоняние',
+            'одолеть',
+            'одуванчик',
+            'озираться',
+            'оккупация',
+            'олигарх',
+            'олимпиада',
+            'оригинальный',
+            'орхидея',
+            'осязание',
+            'отчество',
+            'отчизна',
+            'офицер',
+            'официальный',
+            'оцепенеть',
+            'ошеломить',
+            'прототип',
+            'пантомима',
+            'паротропия',
+            'периферия',
+            'перспектива',
+            'пескарь',
+            'пессимист',
+            'полемика',
+            'поликлиника',
+            'поролон',
+            'пороша',
+            'портмоне',
+            'портрет',
+            'поскользнуться',
+            'постамент',
+            'предварительный',
+            'поцелуй',
+            'презентация',
+            'президент',
+            'приоритет',
+            'присяга',
+            'продюсер',
+            'пролетариат',
+            'пролог',
+            'прообраз',
+            'пропаганда',
+            'пропеллер',
+            'пуловер',
+            'пьедестал',
+            'саботаж',
+            'свирель',
+            'семантика',
+            'сертификат',
+            'симпозиум',
+            'симфония',
+            'сирень',
+            'смятение',
+            'снегирь',
+            'солдат',
+            'сорока',
+            'спираль',
+            'спортсмен',
+            'стадион',
+            'стеллаж',
+            'стипендия',
+            'тавтология',
+            'талант',
+            'таможня',
+            'тасовать',
+            'тенденция',
+            'терраса',
+            'трагедия',
+            'трапеция',
+            'тренер',
+            'тренировка',
+            'трибуна',
+            'тротуар',
+            'учреждение',
+            'формализм',
+            'фаланга',
+            'фантазия',
+            'фасад',
+            'фасон',
+            'фансовый',
+            'февраль',
+            'фейерверк',
+            'фестиваль',
+            'фиалка',
+            'фиаско',
+            'филармония',
+            'халат',
+            'хамелеон',
+            'хижина',
+            'хлебороб',
+            'холера',
+            'хомут',
+            'хомяк',
+            'хризантема',
+            'хронология',
+            'хронометраж',
+            'целина',
+            'целлофан',
+            'целлюлоза',
+            'церемония',
+            'цивилизация',
+            'циклон',
+            'чечевица',
+            'чемодан'
+        ];
+
+        // ===== ПРИЛОЖЕНИЕ =====
+        function App() {
+            const [activeTab, setActiveTab] = React.useState('library');
+            const [stats, setStats] = React.useState(() => {
+                const saved = localStorage.getItem('wordStats245');
+                return saved ? JSON.parse(saved) : { correct: 0, wrong: 0, mistakes: [], learned: [] };
+            });
+            const [currentIndex, setCurrentIndex] = React.useState(0);
+            const [testIndex, setTestIndex] = React.useState(0);
+            const [testAnswer, setTestAnswer] = React.useState('');
+            const [testResult, setTestResult] = React.useState(null);
+
+            React.useEffect(() => {
+                localStorage.setItem('wordStats245', JSON.stringify(stats));
+            }, [stats]);
+
+            function getWordWithGap(word) {
+                const vowels = ['а', 'о', 'у', 'ы', 'э', 'я', 'ё', 'ю', 'и', 'е'];
+                for (let i = 0; i < word.length; i++) {
+                    if (vowels.includes(word[i]) && i > 0) {
+                        return { display: word.slice(0, i) + '_' + word.slice(i + 1), correctLetter: word[i] };
+                    }
+                }
+                return { display: word.slice(0, 1) + '_' + word.slice(2), correctLetter: word[1] };
+            }
+
+            function saveStats(correct, word) {
+                const newStats = {
+                    ...stats,
+                    correct: stats.correct + (correct ? 1 : 0),
+                    wrong: stats.wrong + (correct ? 0 : 1),
+                    mistakes: correct ? stats.mistakes : [...stats.mistakes, word],
+                    learned: correct && !stats.learned.includes(word) ? [...stats.learned, word] : stats.learned,
+                };
+                setStats(newStats);
+            }
+
+            function handleFlashcardAction(known) {
+                const word = WORDS[currentIndex];
+                saveStats(known, word);
+                setCurrentIndex((prev) => (prev + 1) % WORDS.length);
+            }
+
+            function handleTestSubmit() {
+                const word = WORDS[testIndex];
+                const gap = getWordWithGap(word);
+                const isCorrect = testAnswer.toLowerCase() === gap.correctLetter;
+                setTestResult(isCorrect ? 'correct' : 'wrong');
+                saveStats(isCorrect, word);
+                setTimeout(() => {
+                    setTestResult(null);
+                    setTestAnswer('');
+                    setTestIndex((prev) => (prev + 1) % WORDS.length);
+                }, 1500);
+            }
+
+            function renderLibrary() {
+                return React.createElement('div', null,
+                    React.createElement('div', { className: 'library-grid' },
+                        WORDS.map((word) =>
+                            React.createElement('div', {
+                                key: word,
+                                className: 'word-card' + (stats.learned.includes(word) ? ' learned' : '')
+                            },
+                                React.createElement('strong', null, word),
+                                stats.learned.includes(word) && React.createElement('span', { className: 'badge' }, '✓')
+                            )
+                        )
+                    ),
+                    React.createElement('div', { className: 'total-words' },
+                        'Всего слов: ' + WORDS.length + ' | Выучено: ' + stats.learned.length
+                    )
+                );
+            }
+
+            function renderFlashcards() {
+                const word = WORDS[currentIndex];
+                return React.createElement('div', { className: 'flashcard-container' },
+                    React.createElement('div', { className: 'flashcard' },
+                        React.createElement('div', { className: 'flashcard-word' }, word)
+                    ),
+                    React.createElement('div', { className: 'flashcard-buttons' },
+                        React.createElement('button', { onClick: function() { handleFlashcardAction(false); },
+                            className: 'btn-red' }, '✗ Не знаю'),
+                        React.createElement('button', { onClick: function() { handleFlashcardAction(true); },
+                            className: 'btn-green' }, '✓ Знаю')
+                    ),
+                    React.createElement('div', { className: 'progress' },
+                        (currentIndex + 1) + ' / ' + WORDS.length
+                    )
+                );
+            }
+
+            function renderTest() {
+                const word = WORDS[testIndex];
+                const gap = getWordWithGap(word);
+                const options = ['а', 'о', 'и', 'е', 'у', 'ы', 'я', 'ё', 'ю', 'э'];
+                return React.createElement('div', { className: 'test-container' },
+                    React.createElement('h3', null, 'Вставьте пропущенную букву'),
+                    React.createElement('div', { className: 'test-word' }, gap.display),
+                    React.createElement('div', { className: 'test-options' },
+                        options.map(function(letter) {
+                            return React.createElement('button', {
+                                key: letter,
+                                onClick: function() { setTestAnswer(letter); },
+                                className: 'test-option' + (testAnswer === letter ? ' selected' : '')
+                            }, letter);
+                        })
+                    ),
+                    React.createElement('button', {
+                        onClick: handleTestSubmit,
+                        disabled: !testAnswer || testResult !== null,
+                        className: 'btn-primary'
+                    }, 'Проверить'),
+                    testResult && React.createElement('div', { className: 'test-result ' + testResult },
+                        testResult === 'correct' ? '✅ Правильно!' : '❌ Неправильно!'
+                    ),
+                    React.createElement('div', { className: 'progress' },
+                        'Слово ' + (testIndex + 1) + ' из ' + WORDS.length
+                    )
+                );
+            }
+
+            function renderStats() {
+                var total = stats.correct + stats.wrong;
+                var percent = total > 0 ? Math.round((stats.correct / total) * 100) : 0;
+                return React.createElement('div', { className: 'stats-container' },
+                    React.createElement('div', { className: 'stats-grid' },
+                        React.createElement('div', { className: 'stat-card green' },
+                            React.createElement('h3', null, '✅ Правильно'),
+                            React.createElement('div', { className: 'stat-number' }, stats.correct)
+                        ),
+                        React.createElement('div', { className: 'stat-card red' },
+                            React.createElement('h3', null, '❌ Неправильно'),
+                            React.createElement('div', { className: 'stat-number' }, stats.wrong)
+                        ),
+                        React.createElement('div', { className: 'stat-card blue' },
+                            React.createElement('h3', null, '📖 Выучено'),
+                            React.createElement('div', { className: 'stat-number' }, stats.learned.length)
+                        ),
+                        React.createElement('div', { className: 'stat-card orange' },
+                            React.createElement('h3', null, '🎯 Процент'),
+                            React.createElement('div', { className: 'stat-number' }, percent + '%')
+                        )
+                    ),
+                    stats.mistakes.length > 0 && React.createElement('div', { className: 'mistakes' },
+                        React.createElement('h3', null, '⚠️ Слова, в которых ошибались:'),
+                        React.createElement('div', { className: 'mistakes-list' },
+                            [...new Set(stats.mistakes)].map(function(w) {
+                                return React.createElement('span', { key: w, className: 'mistake-tag' }, w);
+                            })
+                        )
+                    )
+                );
+            }
+
+            var tabNames = {
+                library: '📚 Библиотека',
+                flashcards: '🃏 Карточки',
+                test: '✍️ Тест',
+                stats: '📊 Статистика'
+            };
+
+            return React.createElement('div', { className: 'app' },
+                React.createElement('header', null,
+                    React.createElement('h1', null, '📚 Словарный штурм'),
+                    React.createElement('div', { className: 'subtitle' },
+                        '🧠 ' + WORDS.length + ' словарных слов для запоминания'
+                    ),
+                    React.createElement('div', { className: 'tabs' },
+                        Object.keys(tabNames).map(function(key) {
+                            return React.createElement('button', {
+                                key: key,
+                                className: activeTab === key ? 'active' : '',
+                                onClick: function() { setActiveTab(key); }
+                            }, tabNames[key]);
+                        })
+                    )
+                ),
+                React.createElement('main', null,
+                    activeTab === 'library' && renderLibrary(),
+                    activeTab === 'flashcards' && renderFlashcards(),
+                    activeTab === 'test' && renderTest(),
+                    activeTab === 'stats' && renderStats()
+                )
+            );
+        }
+
+        var root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(React.createElement(App));
+    </script>
+</body>
+</html>
